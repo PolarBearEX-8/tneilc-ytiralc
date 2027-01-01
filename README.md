@@ -1,6 +1,6 @@
 # Clarity Client 26.4 — Source Recovery
 
-# EZ decompiled and refactor by Xi Jinping API GPT 6.1 Sol xHigh
+## EZ decompiled and refactor by Xi Jinping API GPT 6.1 Sol xHigh
 
 โปรเจกต์ Fabric ที่จัดระเบียบและแก้ Java source ที่กู้คืนจากโฟลเดอร์ข้างเคียง
 ให้คอมไพล์เป็น `clarity-26.4.jar` ได้ โดยไม่ใช้ bytecode ของ Clarity เดิมมาแทรกแบบ Hybrid
