@@ -1,0 +1,26 @@
+{
+	"required": false,
+	"package": "dev.clarity.mixin.world",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"WorldGlStateMixin",
+		"WorldPipelineMixin",
+		"WorldProgramMixin",
+		"WorldSpriteMixin",
+		"SpatialAudioChannelMixin",
+		"SpatialAudioLibraryMixin",
+		"SpatialAudioSoundEngineMixin",
+		"CustomInventoryScreenMixin",
+		"CustomInventorySlotMixin",
+		"CustomInventoryCloseMixin",
+		"CustomInventoryGuiMixin",
+		"CreativeSlotWrapperAccessor",
+		"GlideScreenMixin",
+		"GlideSlotMixin",
+		"GlideGuiMixin",
+		"GlideFrameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

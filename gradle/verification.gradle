@@ -1,0 +1,122 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.time.Duration
+import java.util.zip.ZipFile
+
+def artifactReport = layout.buildDirectory.file('reports/verification.json')
+
+tasks.register('verifyArtifact') {
+    group = 'verification'
+    description = 'Verify that project bytecode comes entirely from the compiled sources.'
+    dependsOn tasks.named('jar')
+    inputs.files(sourceSets.main.allSource, sourceSets.main.output, tasks.named('jar').flatMap { it.archiveFile })
+    outputs.file artifactReport
+    doLast {
+        def artifact = tasks.named('jar').get().archiveFile.get().asFile
+        def compiled = [:]
+        sourceSets.main.output.classesDirs.each { directory ->
+            fileTree(directory).matching { include '**/*.class' }.visit { entry ->
+                if (!entry.directory) {
+                    compiled[entry.relativePath.pathString] = entry.file
+                }
+            }
+        }
+        if (compiled.isEmpty()) {
+            throw new GradleException('No freshly compiled classes were found')
+        }
+        int resourceCount = 0
+        int nestedDependencies = 0
+        new ZipFile(artifact).withCloseable { archive ->
+            def names = archive.entries().toList().collect { it.name }
+            def archivedClasses = names.findAll { it.endsWith('.class') }.toSet()
+            if (archivedClasses != compiled.keySet()) {
+                throw new GradleException('Artifact class list differs from the source compilation: missing='
+                        + (compiled.keySet() - archivedClasses) + ', unexpected=' + (archivedClasses - compiled.keySet()))
+            }
+            compiled.each { name, classFile ->
+                if (!Arrays.equals(classFile.bytes, archive.getInputStream(archive.getEntry(name)).withCloseable { it.readAllBytes() })) {
+                    throw new GradleException('Artifact bytecode does not match compiled source: ' + name)
+                }
+            }
+            sourceSets.main.resources.visit { resource ->
+                if (!resource.directory) {
+                    def name = resource.relativePath.pathString
+                    def entry = archive.getEntry(name)
+                    if (entry == null || (name != 'fabric.mod.json'
+                            && !Arrays.equals(resource.file.bytes, archive.getInputStream(entry).withCloseable { it.readAllBytes() }))) {
+                        throw new GradleException('Artifact resource is missing or changed: ' + name)
+                    }
+                    if (name == 'fabric.mod.json') {
+                        def expected = new JsonSlurper().parse(resource.file)
+                        def actual = new JsonSlurper().parse(archive.getInputStream(entry))
+                        expected.each { key, value ->
+                            if (actual[key] != value) {
+                                throw new GradleException('Artifact metadata differs from source: ' + key)
+                            }
+                        }
+                    }
+                    resourceCount++
+                }
+            }
+            def metadata = new JsonSlurper().parse(archive.getInputStream(archive.getEntry('fabric.mod.json')))
+            metadata.entrypoints.values().flatten().each { entrypoint ->
+                if (!archivedClasses.contains(entrypoint.replace('.', '/') + '.class')) {
+                    throw new GradleException('Entrypoint has no compiled source: ' + entrypoint)
+                }
+            }
+            metadata.mixins.each { configuration ->
+                def mixins = new JsonSlurper().parse(archive.getInputStream(archive.getEntry(configuration)))
+                ((mixins.mixins ?: []) + (mixins.client ?: []) + (mixins.server ?: [])).each { mixin ->
+                    def name = mixins.package.replace('.', '/') + '/' + mixin.replace('.', '/') + '.class'
+                    if (!archivedClasses.contains(name)) {
+                        throw new GradleException('Mixin has no compiled source: ' + name)
+                    }
+                }
+            }
+            (metadata.jars ?: []).each { dependency ->
+                if (!names.contains(dependency.file)) {
+                    throw new GradleException('Nested dependency is missing: ' + dependency.file)
+                }
+                nestedDependencies++
+            }
+        }
+        def report = [status: 'passed', artifact: artifact.name,
+                sha256: MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString(),
+                sourceFiles: sourceSets.main.allJava.files.size(), compiledClasses: compiled.size(),
+                resources: resourceCount, nestedDependencies: nestedDependencies, hybrid: false,
+                minecraft: minecraft_version, fabricLoader: loader_version, fabricApi: fabric_version, java: 25]
+        def destination = artifactReport.get().asFile
+        destination.parentFile.mkdirs()
+        destination.setText(JsonOutput.prettyPrint(JsonOutput.toJson(report)) + System.lineSeparator(), 'UTF-8')
+        logger.lifecycle('Source artifact verified: ' + compiled.size() + ' classes, ' + resourceCount + ' resources')
+    }
+}
+
+tasks.named('check') { dependsOn tasks.named('verifyArtifact') }
+tasks.named('fabricRun') { dependsOn tasks.named('verifyArtifact') }
+
+if (project.hasProperty('smokeTest')) {
+    tasks.named('fabricRun') {
+        timeout = Duration.ofMinutes(6)
+        doFirst {
+            def previousReport = layout.projectDirectory.file('run/smoke-test.json').asFile
+            if (previousReport.exists() && !previousReport.delete()) {
+                throw new GradleException('Could not remove the previous smoke test report')
+            }
+        }
+        doLast {
+            def reportFile = layout.projectDirectory.file('run/smoke-test.json').asFile
+            if (!reportFile.isFile()) {
+                throw new GradleException('Client exited without producing a smoke test report')
+            }
+            def report = new JsonSlurper().parse(reportFile)
+            if (report.status != 'passed' || report.modules <= 0 || report.clickGuiFrames < 20
+                    || report.luauNative != 'passed' || report.keyboardMapping != 'passed'
+                    || !report.origin.endsWith('/build/libs/clarity-26.4.jar')) {
+                throw new GradleException('Client smoke test failed: ' + report)
+            }
+            logger.lifecycle('Fabric runtime verified: ' + report.modules + ' modules, ' + report.clickGuiFrames + ' ClickGUI frames')
+        }
+    }
+}

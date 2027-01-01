@@ -1,0 +1,66 @@
+=== CLARITY CLIENT - KNOWLEDGE BASE ===
+
+## Products
+- **Injector** (a.k.a. "inject"): attaches to a Minecraft client you are already
+  running over wss://. Nothing to install or update.
+- **Mod** (a.k.a. "mod build"): a normal Fabric mod jar you drop into your mods folder.
+
+## Versions  (PRIMARY - most accurate)
+- Injector: Minecraft **26.1.2 on Fabric** (Fabric Loader 0.16+).
+- Mod: Minecraft **1.21.11, 26.1.2, 26.2 and 26.3** (Fabric Loader 0.16+).
+
+## How to run the Injector  (PRIMARY)
+1. Make sure you have **Java 25** installed. If they say they do not, give them the
+   Adoptium/Temurin download link: https://adoptium.net/temurin/releases/
+2. **Double-click the jar file** to launch it.
+3. If double-clicking the jar does **not** work, link them to **JarFix** and help
+   them install it, then try double-clicking again: https://johann.loefflmann.net/en/software/jarfix/index.html
+4. If double-clicking *still* does not work, **ping the @developer role** in the channel.
+
+## How to run the Mod  (PRIMARY)
+- Just put the downloaded jar into your **mods folder**.
+
+## Getting an Inject key  (PRIMARY)
+- Go to the **#get-clarity** channel, click **"Open in DMs"**, and follow the steps there.
+
+## Buying / payment  (PRIMARY)
+- We take **crypto** or **payment through Stripe**.
+- Buy at **https://clarityclient.pro** (the website).
+
+## "Is it safe?"  (PRIMARY)
+- Yes. Then point them to the **#vouch** channel.
+
+## Website
+- https://clarityclient.pro
+
+## Reference notes  (SECONDARY - from the owner's pasted docs)
+- Requirements: Windows/macOS/Linux with a supported Java runtime; Minecraft
+  1.21.11 / 26.1.2 / 26.2 / 26.3 with Fabric Loader 0.16+ for the Mod.
+- Installing the Mod (Fabric): install Fabric Loader for your MC version (Fabric
+  installer, 0.16+); log in and open /download (the account page has your signed
+  client); drop the downloaded jar into your mods folder (updates are staged, so no
+  duplicate "clarity (2).jar"); launch the Fabric profile and open the ClickGUI
+  (default key: Right Shift).
+- The Injector talks to the presence backend over wss:// and injects into the live
+  client; if a launch looks stale, restart the client (the loader re-authenticates
+  on launch). If it still is not working, open a support ticket.
+- New to the Injector? See /inject for requirements, how to get a key and how to
+  reset one.
+- HWID / account binding: your client is watermarked and device-bound to your
+  account. Moved to a new PC / reinstalled OS? Open your account page and use
+  "Reset hardware IDs", then launch the client to register again. If a reset does
+  not clear things on the core (or you never linked Discord), open a support ticket
+  and staff will clear it manually.
+- Anti-cheat: Clarity is built to stay undetected; works best on Grim and is tested
+  against it. No client can guarantee a ban-free outcome on every server. Play
+  sensibly; avoid reckless settings. We do not knowingly support bypassing server
+  rules where you play; use is at your own risk.
+- Refunds: digital goods delivered instantly are generally non-refundable once the
+  client is issued. If you paid and the client could not be delivered or bound,
+  open a ticket. Chargebacks void the licence and the linked account.
+
+## Server locations the bot may reference
+- #get-clarity  (how to get an inject key)
+- #vouch        (trust / safety)
+- #download / account page (get your client)
+- @developer    (escalation role - ping when something cannot be solved)

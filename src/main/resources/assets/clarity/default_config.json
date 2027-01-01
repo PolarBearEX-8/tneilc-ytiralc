@@ -1,0 +1,1376 @@
+{
+  "Click GUI": {
+    "enabled": true,
+    "values": {
+      "Theme": "Zinc",
+      "Last Page": "Combat",
+      "Saved State": [
+        "page|Combat",
+        "tab|friends|Chat"
+      ],
+      "Save State": true,
+      "Settings Panel": "Side Panel",
+      "Card Style": "Flat",
+      "Cards Per Row": 2,
+      "Background": "Shadows",
+      "Blur": 1,
+      "Blur Area": "Everywhere",
+      "Background Dim": 0.43,
+      "Open Animation": "Fade",
+      "Close Animation": "Fade",
+      "Sound Pack": "Crisp",
+      "Layout Version": 3,
+      "Show Descriptions": false,
+      "Page Title": true,
+      "Theme Transition": "None",
+      "HUD Editor X": 0.4635,
+      "HUD Editor Y": 0.063,
+      "HUD Editor Collapsed": false,
+      "HUD Editor Sync": false,
+      "GUI": "ClickGUI",
+      "Window Position": "0.4995|0.5058",
+      "Panel Positions": "",
+      "Window Position Clarity": "0.4990|0.5000",
+      "Layout": "Dropdown"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Triggerbot": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Aim Assist": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Kill Aura": {
+    "enabled": false,
+    "values": {
+      "Prioritize Criticals": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Shield Breaker": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Stun Web": {
+    "enabled": false,
+    "values": {
+      "Mode": "Silent"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Sprint Reset": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Criticals": {
+    "enabled": false,
+    "values": {
+      "Mode": "Grim"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Keep Sprint": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Piercing": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hit Select": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Knockback Displacement": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Reach": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Backtrack": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fake Lag": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Bot": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hit Swap": {
+    "enabled": false,
+    "values": {
+      "Mode": "Breach"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Crystal": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Crystal Aura": {
+    "enabled": false,
+    "values": {
+      "Break Range": 3.0,
+      "Anti Suicide": false,
+      "Actions Per Tick": 1.0,
+      "Place Range": 3.0,
+      "Eval Limit": 64.0,
+      "Swap Back": true,
+      "Render": true,
+      "Crystal Preview": false,
+      "Grim Strict": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anchor Aura": {
+    "enabled": false,
+    "values": {
+      "Place Range": 3.0,
+      "Explode Timing": "Fastest",
+      "Anchor Mode": "Normal",
+      "Anti Suicide": false,
+      "Render": true,
+      "Activation": "Normal"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Hit Crystal": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Anchor": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Lunge": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Trap": {
+    "enabled": false,
+    "values": {
+      "Mode": "Legit",
+      "Range": 3.0,
+      "Piercing": true
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Target Strafe": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Mace": {
+    "enabled": false,
+    "values": {
+      "Range": 3.5,
+      "Snap When Close": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Elytra Mace": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Mace Kill": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Projectile Flinger": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Spear Kill": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "TP Aura": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Cart Assist": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Xbow": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Jump Reset": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Knockback": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Clicker": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Right Clicker": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "MLG": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Clutch": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Tool": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "No Break Delay": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fast Break": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "XCarry": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Ghost Hand": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Name Protect": {
+    "enabled": false,
+    "values": {
+      "Spoof Name": "clarityclient.pro"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Armour": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Chest Stealer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Inventory Cleaner": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hover Totem": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Silent Totem": {
+    "enabled": false,
+    "values": {
+      "Open Delay_lo": 15.420088544487953,
+      "Open Delay_hi": 26.356155052781105
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Overtick": {
+    "enabled": false,
+    "values": {
+      "Release Key": "V",
+      "Ghost Style": "Shader"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fast Place": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Key Pearl": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Mend": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Middle Click Friend": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Crystal Optimizer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Client Spoofer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Web": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Cart Refill": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "No Web": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "WindCharge": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fake Player": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti GUI Close": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Mouse Tweaks": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Auto Ragebait": {
+    "enabled": false,
+    "values": {
+      "Mode": "Custom",
+      "Message 1": "buy clarity @clarityclient. pro",
+      "Message 2": "buy skill @clarityclient. pro",
+      "Message 3": ""
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Plugins": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Sprint": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Snap Tap": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "No Jump Delay": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "MoveFix": {
+    "enabled": true,
+    "values": {
+      "Mode": "Strict"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fly": {
+    "enabled": false,
+    "values": {
+      "Mode": "Grim",
+      "Glide": false,
+      "Dash Speed": 9.5
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "VClip": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Speed": {
+    "enabled": false,
+    "values": {
+      "Mode": "Grim Ceiling"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Scaffold": {
+    "enabled": false,
+    "values": {
+      "Mode": "Andromeda",
+      "Grim Boost": true
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Inventory Walk": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Powder Snow": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Hunger": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Levitation": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "NoFall": {
+    "enabled": false,
+    "values": {
+      "Mode": "Grim",
+      "Only Lethal": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "NoSlow": {
+    "enabled": false,
+    "values": {
+      "Mode": "Grim Full"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Spin Bot": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Anti Push": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Step": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Reverse Step": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Parkour": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Elytra Jump": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "High Jump": {
+    "enabled": false,
+    "values": {
+      "Mode": "Boat Grim"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Firework Extender": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Timer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Sword Bot": {
+    "enabled": false,
+    "values": {
+      "Range": 64.0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fullbright": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Animations": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Search": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Tracers": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Freecam": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Nametags": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "NoRender": {
+    "enabled": false,
+    "values": {
+      "Totem Animation": true,
+      "Explosion Particles": true
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Server Rotations": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Camera Tweaks": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "ViewModel": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hand Shaders": {
+    "enabled": false,
+    "values": {
+      "Shader": "Cloak"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Skeleton ESP": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Main Menu": {
+    "enabled": false,
+    "values": {
+      "Background": "Grain"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Smooth Camera": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Player ESP": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hit Particles": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hit Sounds": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hit Ring": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Kill Sounds": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Ambience": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Sky Shaders": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Armor Shaders": {
+    "enabled": false,
+    "values": {
+      "Armour Opacity": 1.0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Weather": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "World": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Street Lights": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Gloss": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Low Fire": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Block Outline": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Projectile Trails": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Totem Pop": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Spill": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Item Physics": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "World Shaders": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Storage ESP": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Item ESP": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Chams": {
+    "enabled": false,
+    "values": {
+      "Visible Style": "Eclipse"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Trajectories": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Jump Effect": {
+    "enabled": false,
+    "values": {
+      "Particle": "Ripple"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "No Camera Effects": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Target ESP": {
+    "enabled": false,
+    "values": {
+      "Mode": "Ghosts"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Particles": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Kill Effect": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Spatial Audio": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Zoom": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Aspect": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Motion Blur": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fog": {
+    "enabled": false,
+    "values": {
+      "End": 108.0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Drugs": {
+    "enabled": false,
+    "values": {
+      "Drug": "Drunk",
+      "Intensity": 100.0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Crystal View": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Item Tags": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Shulker Box View": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "TNT Timer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Move Animations": {
+    "enabled": false,
+    "values": {
+      "Style": "Levitate",
+      "Turn Lean": false,
+      "Landing Settle": false,
+      "Step Bounce": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hand View": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Inspect": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Freelook": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "hold",
+    "bind": null
+  },
+  "Fake FPS": {
+    "enabled": false,
+    "values": {
+      "Multiplier": 10.0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Fake Surroundings": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Capes": {
+    "enabled": false,
+    "values": {
+      "Cape": "clarity_aurora"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Hats": {
+    "enabled": false,
+    "values": {
+      "Hat": "Bandana",
+      "Natural Colors": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "China Hat": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Backbling": {
+    "enabled": false,
+    "values": {
+      "Style": "Backpack",
+      "Natural Colors": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Player Trails": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Skin Changer": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Player Model": {
+    "enabled": false,
+    "values": {
+      "Model": "Kenny"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Headless and Korblox": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Weapon Models": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Gothic Arms": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Totem Dolls": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Boombox": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Boat Skins": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Emotes": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Cars": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "HUD": {
+    "enabled": false,
+    "values": {
+      "Design": "Islands",
+      "X": 20,
+      "Y": 14
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Dynamic Island": {
+    "enabled": true,
+    "values": {
+      "Extra Info": "FPS + Ping",
+      "Element Scale": 0.8
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "ArrayList": {
+    "enabled": true,
+    "values": {
+      "Hide Visuals": true,
+      "Side": "Right",
+      "Margin X": 14,
+      "Margin Y": 38
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Notifications": {
+    "enabled": false,
+    "values": {
+      "Style": "Card",
+      "Sound": "Pop"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Keybind List": {
+    "enabled": true,
+    "values": {
+      "Anchor": "Top Left",
+      "X Offset": 20,
+      "Y Offset": 249
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Music Player": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Lyrics": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Target Hud": {
+    "enabled": false,
+    "values": {
+      "Anchor": "Bottom Center",
+      "X": 0,
+      "Y": 98
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Potion HUD": {
+    "enabled": false,
+    "values": {
+      "Anchor": "Bottom Left",
+      "X Offset": 20,
+      "Y Offset": 14
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Armor HUD": {
+    "enabled": false,
+    "values": {
+      "Anchor": "Bottom Right",
+      "X Offset": 377,
+      "Y Offset": 0
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Flag Trace": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Hotbar": {
+    "enabled": false,
+    "values": {
+      "Style": "Bars",
+      "Status Bars": false,
+      "Numbers": false,
+      "Experience": true
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Crosshair": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Scoreboard": {
+    "enabled": true,
+    "values": {
+      "Side": "Right",
+      "X Offset": 12,
+      "Y Offset": 129
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Chat": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Minimap": {
+    "enabled": true,
+    "values": {
+      "Anchor": "Top Left",
+      "X Offset": 14,
+      "Y Offset": 71
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Inventory": {
+    "enabled": false,
+    "values": {
+      "Background": "Custom",
+      "Blur": false,
+      "Dim": 0.0,
+      "Vignette": 0.0,
+      "Panel Shadow": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "BPS": {
+    "enabled": true,
+    "values": {
+      "Anchor": "Bottom Center",
+      "X Offset": 0,
+      "Y Offset": 99
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Clarity Icon": {
+    "enabled": false,
+    "values": {
+      "Anchor": "Top Left",
+      "X Offset": 26,
+      "Y Offset": 14,
+      "Element Scale": 0.8,
+      "Glow": 2.1,
+      "Color": "White",
+      "Spin": true,
+      "Spin Speed": 360.0,
+      "Show Background": false
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Text Display": {
+    "enabled": true,
+    "values": {
+      "Anchor": "Top Right",
+      "X Offset": 14,
+      "Y Offset": 10,
+      "Show Background": false,
+      "Element Scale": 1.35,
+      "Text Shadow": "Default",
+      "Hue Shift": 1.0,
+      "Color Animation": "Default",
+      "Color": "Text"
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "AC Detector": {
+    "enabled": true,
+    "values": {
+      "Anchor": "Bottom Center",
+      "X Offset": 0,
+      "Y Offset": 160,
+      "Element Scale": 0.9
+    },
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Targets": {
+    "enabled": true,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Panic": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Custom Rotations": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Debug": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Self Destruct": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Stream Proof": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "Discord RPC": {
+    "enabled": false,
+    "values": {},
+    "bindMode": "toggle",
+    "bind": null
+  },
+  "__theme": {
+    "enabled": true,
+    "accent": "#a1a1aa",
+    "accent2": "#71717a",
+    "fx1": "#a1a1aa",
+    "fx2": "#71717a",
+    "background": "#09090b",
+    "surface": "#18181b",
+    "border": "#27272a",
+    "text": "#ededf0",
+    "muted": "#8b8b93"
+  },
+  "__webPrefs": {
+    "clarity_bg_vars": "{\"--bg-image\":\"url(backgrounds/Fuji.jpg)\",\"--bg-size\":\"cover\",\"--bg-pos\":\"center center\",\"--bg-repeat\":\"no-repeat\",\"--bg-tint\":\"rgba(0,0,0,0.2)\"}",
+    "clarity_bg": "{\"preset\":\"Fuji\"}"
+  }
+}

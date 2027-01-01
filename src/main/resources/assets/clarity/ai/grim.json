@@ -1,0 +1,541 @@
+{
+  "_about": "Clarity vs Grim, worked out from Grim's source (GrimAnticheat/Grim, 2.0 branch, Nov 2026) and each module's code. Not tested on a live server; Grim changes, so treat 'depends' as 'works with these settings, test it first'.",
+  "modules": {
+    "Kill Aura": {
+      "v": "depends",
+      "why": "Grim has no aura check as such. What it checks is reach (exactly 3.0 blocks to the hitbox, measured from the rotation you sent), hitboxes, big yaw snaps (AimModulo360: a turn over 320 degrees in one tick) and repeated identical rotations (AimDuplicateLook). Kill Aura only swings when its server rotation actually points at the hitbox inside Attack Range, so with Attack Range at 3.0 and smooth humanized turning it doesn't break any of those. MoveFix must stay on: with silent rotations your movement has to match the yaw the server sees or Grim's movement simulation flags you.",
+      "set": {
+        "Attack Range": 3.0,
+        "Humanize": true,
+        "Only When Aimed": true,
+        "Max Turn Speed": 600,
+        "Horizontal Speed": 10,
+        "Vertical Speed": 10,
+        "Not While Using": true,
+        "Attack Through Walls": false,
+        "Range": 5
+      },
+      "tip": "Attack Range above 3.0 flags Reach every hit. Keep Not While Using on (MultiActionsA: attacking while using an item). Keep MoveFix on."
+    },
+    "Aim Assist": {
+      "v": "yes",
+      "why": "Only turns your view smoothly; Grim only flags huge one-tick yaw snaps and exact duplicate rotations, neither of which a smooth aim produces.",
+      "set": {
+        "Horizontal Speed": 8,
+        "Vertical Speed": 8
+      },
+      "tip": "Silent Rotations need MoveFix on."
+    },
+    "Triggerbot": {
+      "v": "yes",
+      "why": "Clicks only when your crosshair is already on them, at your normal reach. Grim has no click-timing or CPS check.",
+      "set": {
+        "Cooldown Threshold": [
+          0.9,
+          1.0
+        ]
+      }
+    },
+    "Auto Clicker": {
+      "v": "yes",
+      "why": "Grim has no CPS or click-pattern check. Some servers run their own autoclicker plugin, so keep CPS human (8-14).",
+      "set": {
+        "CPS": [
+          9,
+          13
+        ]
+      }
+    },
+    "Reach": {
+      "v": "depends",
+      "why": "Grim checks entity reach exactly: anything past 3.0 blocks (the entity interaction range) flags Reach on every hit. Block reach up to 4.5 is the vanilla limit since 1.20.5, so Block Reach 4.5 or less is fine.",
+      "set": {
+        "Entity Reach": 3.0,
+        "Block Reach": 4.5
+      },
+      "tip": "Entity Reach above 3.0 never works on Grim."
+    },
+    "Backtrack": {
+      "v": "yes",
+      "why": "Holds back incoming entity movement so you hit where they were. Grim checks reach against what it knows you've seen (it tracks that with transaction pings), so to Grim this just looks like ping. Hits still have to be within 3.0 blocks of where it thinks they are.",
+      "set": {
+        "Delay": [
+          120,
+          220
+        ],
+        "Range": 6
+      },
+      "tip": "Very long delays (over ~400 ms) make your connection look laggy and can get you kicked for timeouts on some servers."
+    },
+    "Criticals": {
+      "v": "depends",
+      "why": "Normal mode fakes a tiny hop with two position packets while you stand on the ground. Grim simulates your movement and those positions can't happen, so it flags Simulation/GroundSpoof and sets you back. Stop Sprint mode sends nothing fake: it just releases sprint for one tick when you're falling so the hit crits, which is clean.",
+      "set": {
+        "Mode": "Stop Sprint"
+      },
+      "tip": "Never use Normal mode on Grim."
+    },
+    "Keep Sprint": {
+      "v": "yes",
+      "why": "Stops sprinting one tick before the hit so the game never applies the hit slowdown, then sprints again. Grim sees a normal hit without sprint."
+    },
+    "Sprint Reset": {
+      "v": "yes",
+      "why": "W-Tap and S-Tap only press and release movement keys through the normal input, exactly like doing it by hand."
+    },
+    "Knockback Displacement": {
+      "v": "depends",
+      "why": "Sends one extra rotation packet right before each hit so the server knocks the target the way you flicked. Grim measures reach and hitboxes from the rotation you sent, so a big flick can make the hit look like it missed the target's hitbox, and every hit adds a movement packet that counts toward Timer. Not tested on a live Grim server.",
+      "set": {
+        "Angle": 30,
+        "Hold": 0,
+        "Return": 60
+      },
+      "tip": "Keep the angle small and Hold at 0 on Grim, and test it before relying on it."
+    },
+    "Auto Jump Reset": {
+      "v": "yes",
+      "why": "Jumps through the normal movement input after you take knockback, the same as pressing space. Grim sees a normal jump.",
+      "set": {
+        "Chance": 85
+      }
+    },
+    "Shield Breaker": {
+      "v": "yes",
+      "why": "Swaps to an axe and hits like you would. Keep a small delay so the swap and hit aren't the same instant every time.",
+      "set": {
+        "Delay": [
+          50,
+          90
+        ]
+      }
+    },
+    "Hit Swap": {
+      "v": "yes",
+      "why": "Swapping hotbar slots before an attack is vanilla behaviour; Grim only flags impossible packet orders, which this keeps.",
+      "set": {
+        "Swap Delay": [
+          0,
+          40
+        ]
+      }
+    },
+    "Piercing": {
+      "v": "depends",
+      "why": "Grim doesn't check line of sight for hitting entities, so hitting through blocks isn't what flags. Placing through blocks can trip RotationPlace (you must be looking at the face you place on).",
+      "set": {
+        "Blocks": false
+      }
+    },
+    "Anti Bot": {
+      "v": "safe",
+      "why": "Only decides who your other modules target. Sends nothing."
+    },
+    "Auto Crystal": {
+      "v": "depends",
+      "why": "Crystal hits are entity attacks, so Grim's 3.0-block reach applies to the crystal's hitbox. Placing is item use on a block. Rotate before acting (Rotation Speed under ~120 so you never snap 320+ degrees).",
+      "set": {
+        "Rotation Speed": 90,
+        "Place Delay": [
+          40,
+          80
+        ],
+        "Break Delay": [
+          40,
+          80
+        ]
+      }
+    },
+    "Crystal Aura": {
+      "v": "depends",
+      "why": "Grim Strict (on by default) does the hard part for you: it clamps the break reach to Grim's real entity limit (3.0, the Reach/ENTITY_INTERACTION_RANGE value) and the place reach to 4.5 (FarPlace/BLOCK_INTERACTION_RANGE), and forces Through Walls, Break Through Walls and Early Spawn Break off because Grim checks line-of-sight placement (RotationPlace/RotationBreak) and Post/packet order. Breaking a crystal is an attack, so without the clamp the old 4.5 break range flags Reach on every long crystal. For servers that also run Grim's experimental checks, set Actions Per Tick to 1 (placing and attacking in the same tick can trip MultiActionsF/PacketOrderI). Fast Cycle is fine at 1 action per tick: it only removes broken crystals on your side, switches and uses in one tick (vanilla order, slot packet first) and shortens the obsidian wait. Anti Totem watches the server's totem-pop event so a popped player keeps being chained (self-damage cap relaxed while anti-suicide still protects you).",
+      "set": {
+        "Grim Strict": true,
+        "Anti Totem": true,
+        "Break Range": 3.0,
+        "Actions Per Tick": 1,
+        "Humanize": true,
+        "Max Turn Speed": 600,
+        "Instant Break": false,
+        "Early Spawn Break": false,
+        "Fast Cycle": true,
+        "Explosion Remove": true,
+        "Place Range": 4.0,
+        "Through Walls": false,
+        "Break Through Walls": false
+      },
+      "tip": "Break Range above 3.0 = Reach flags. Actions Per Tick 2+ = MultiActionsF risk. Through Walls = line-of-sight flags. Crystal Aura never changes slot after attacking or placing in the same tick (PacketOrderE)."
+    },
+    "Auto Hit Crystal": {
+      "v": "depends",
+      "why": "Places obsidian then a crystal where you're looking; with no delay it can place twice in one tick (MultiPlace). Give it a few ms.",
+      "set": {
+        "Place Obsidian Delay": [
+          20,
+          50
+        ],
+        "Place Delay": [
+          20,
+          50
+        ]
+      }
+    },
+    "Auto Anchor": {
+      "v": "depends",
+      "why": "Charges and explodes the anchor you are looking at with one click per tick. Safe mode also places a glowstone block with silent aim.",
+      "set": {
+        "Rotation Speed": 120
+      }
+    },
+    "Anchor Aura": {
+      "v": "depends",
+      "why": "Places, charges and explodes anchors with one click per tick and always looks at the block first.",
+      "set": {
+        "Silent Aim": true,
+        "Rotation Speed": 180
+      }
+    },
+    "Auto Lunge": {
+      "v": "depends",
+      "why": "Normal mode sends spear actions in an order Grim can flag. The Grim mode was made for it.",
+      "set": {
+        "Mode": "Grim"
+      }
+    },
+    "Auto Trap": {
+      "v": "depends",
+      "why": "Instant mode places several blocks per tick around them (MultiPlace) without looking at each (RotationPlace). Legit mode, one block per tick, is the only setup that can pass.",
+      "set": {
+        "Mode": "Legit",
+        "Blocks Per Tick": 1,
+        "Place Delay": 60,
+        "Piercing": false
+      }
+    },
+    "Target Strafe": {
+      "v": "yes",
+      "why": "Moves you only through the normal movement keys, so Grim's simulation sees normal walking. Needs MoveFix on.",
+      "set": {
+        "Auto Jump": false
+      }
+    },
+    "Auto Mace": {
+      "v": "depends",
+      "why": "Swap and hit are fine; keep rotations smooth (Rotation Speed under ~120) so there are no huge snaps. Totem Bypass and Jump Smash both fabricate fall distance with position packets (up then back down before the attack). Grim simulates movement and its Simulation check flags a predicted-vs-actual offset of 0.001 or more, so the fabricated heights are detected and set back; they only pass where that check is relaxed or off. Totem Bypass only runs when the target is visibly holding a totem and is otherwise harmless, so leaving it on is fine.",
+      "set": {
+        "Rotation Speed": 90,
+        "Snap When Close": false
+      },
+      "tip": "For a smash Grim accepts, use real height: Jump Boost (a normal jump reaches ~1.55 blocks at level I), a 1-block ledge (jump off it, ~2.25 blocks) or a slime block bounce. Grim has no mace-specific check, so a real smash is never what flags you."
+    },
+    "Mace Kill": {
+      "v": "no",
+      "why": "Fabricates the whole fall with position packets (up in 10-block steps, then back down, then attack). Grim's Simulation check catches the impossible movement (threshold 0.001) and sets the player back, so it does not work on Grim.",
+      "tip": "Only usable on servers without a predictive movement check."
+    },
+    "Auto Elytra Mace": {
+      "v": "depends",
+      "why": "Uses real fireworks and elytra flight, which Grim predicts, but big fast turns and swaps mid-flight are risky. Keep rotation speed and smoothing moderate.",
+      "set": {
+        "Rotation Speed": 45,
+        "Smoothing": 0.6
+      }
+    },
+    "Cart Assist": {
+      "v": "depends",
+      "why": "Places with silent aim. Humanize on and some reaction delay; rotations must reach the spot before placing (RotationPlace).",
+      "set": {
+        "Humanize": true,
+        "Rotation Speed": 90
+      }
+    },
+    "Auto Xbow": {
+      "v": "depends",
+      "why": "Several placements and shots in a row; with Humanize and step delays it behaves like a fast player.",
+      "set": {
+        "Humanize": true,
+        "Step Delay": [
+          60,
+          130
+        ]
+      }
+    },
+    "Targets": {
+      "v": "safe",
+      "why": "Only picks targets for other modules."
+    },
+    "Right Clicker": {
+      "v": "yes",
+      "why": "Grim has no click-speed check; it only flags placing more than one block in a single tick.",
+      "set": {
+        "CPS": [
+          12,
+          16
+        ]
+      }
+    },
+    "MLG": {
+      "v": "depends",
+      "why": "Places water with silent aim. It has to actually face the block before placing or RotationPlace flags; Aim Speed 8-12 is safe.",
+      "set": {
+        "Silent Rotations": true,
+        "Aim Speed": 10
+      }
+    },
+    "Clutch": {
+      "v": "depends",
+      "why": "Places blocks under you with rotations; keep Humanization on and Rotate on.",
+      "set": {
+        "Rotate": true,
+        "Humanization": true
+      }
+    },
+    "Auto Tool": {
+      "v": "yes",
+      "why": "Hotbar swaps are vanilla."
+    },
+    "No Break Delay": {
+      "v": "depends",
+      "why": "Removes the 5-tick pause between breaking blocks. Grim's FastBreak check counts that pause, so a delay of 0 can flag; 1-2 is usually fine."
+    },
+    "Fast Break": {
+      "v": "no",
+      "why": "Grim's FastBreak check times how long each block took against the real mining speed. Anything above 1x gets flagged and the block comes back.",
+      "tip": "Turn it off on Grim."
+    },
+    "XCarry": {
+      "v": "yes",
+      "why": "Keeps items in the crafting grid; Grim has no inventory-content check."
+    },
+    "Ghost Hand": {
+      "v": "depends",
+      "why": "Grim doesn't check line of sight for opening containers, but many servers have their own plugins for it."
+    },
+    "Name Protect": {
+      "v": "safe",
+      "why": "Client side only."
+    },
+    "Auto Armour": {
+      "v": "depends",
+      "why": "Grim flags clicking in your inventory while moving, sprinting or sneaking (MultiActionsC) and closing it while moving (MultiActionsD). With Bypass on it stops your movement while it clicks, which passes.",
+      "set": {
+        "Bypass": true,
+        "Delay": [
+          60,
+          120
+        ]
+      }
+    },
+    "Chest Stealer": {
+      "v": "depends",
+      "why": "Same as Auto Armour: clicking while moving flags MultiActionsC. Bypass freezes your movement while it steals; keep it on.",
+      "set": {
+        "Bypass": true,
+        "Item Delay": [
+          60,
+          110
+        ]
+      }
+    },
+    "Inventory Cleaner": {
+      "v": "depends",
+      "why": "Inventory clicks while moving flag MultiActionsC; Bypass stops you while it works.",
+      "set": {
+        "Bypass": true
+      }
+    },
+    "Hover Totem": {
+      "v": "yes",
+      "why": "You have your inventory open already; it just moves the totem for you."
+    },
+    "Silent Totem": {
+      "v": "depends",
+      "why": "Clicks while moving flag MultiActionsC; Bypass freezes movement for the swap.",
+      "set": {
+        "Bypass": true
+      }
+    },
+    "Overtick": {
+      "v": "depends",
+      "why": "Holds the server's packets, including Grim's pings, and releases them in order later. Aim at the frozen body because Grim checks reach against that one. The server ignores hits once the real player is more than 6 blocks from your eyes. Keep Disable On Flag on.",
+      "set": {
+        "Disable On Flag": true,
+        "Queue Timeout": 10
+      }
+    },
+    "Fast Place": {
+      "v": "yes",
+      "why": "Grim has no right-click delay check; it only flags more than one block placed in the same tick (MultiPlace), which a delay of 1+ avoids.",
+      "set": {
+        "Delay": 1
+      }
+    },
+    "Auto Mend": {
+      "v": "yes",
+      "why": "Swaps and throws at the normal right click speed. It looks down smoothly and throws with the same rotation it sends."
+    },
+    "Key Pearl": {
+      "v": "yes",
+      "why": "Swap and throw like a fast player."
+    },
+    "Middle Click Friend": {
+      "v": "safe",
+      "why": "Client side only."
+    },
+    "Crystal Optimizer": {
+      "v": "yes",
+      "why": "Removes the crystal on your screen when you hit it; nothing extra is sent."
+    },
+    "Client Spoofer": {
+      "v": "yes",
+      "why": "Grim only logs the brand. Other plugins may check mod channels."
+    },
+    "Auto Web": {
+      "v": "depends",
+      "why": "Places with silent aim; needs the rotation to reach the block first.",
+      "set": {
+        "Silent Aim": true
+      }
+    },
+    "Cart Refill": {
+      "v": "depends",
+      "why": "Inventory clicks while moving flag MultiActionsC; Bypass on.",
+      "set": {
+        "Bypass": true
+      }
+    },
+    "No Web": {
+      "v": "depends",
+      "why": "Water mode just places and picks up water: fine. Teleport and Fly Spoof move you in ways Grim's simulation knows are impossible: setbacks.",
+      "set": {
+        "Mode": "Water"
+      }
+    },
+    "WindCharge": {
+      "v": "depends",
+      "why": "Uses real wind charges; keep aim ticks above 1 so it doesn't snap.",
+      "set": {
+        "Aim Ticks": 2
+      }
+    },
+    "Fake Player": {
+      "v": "safe",
+      "why": "Only exists on your screen; attacks on it are never sent."
+    },
+    "Anti GUI Close": {
+      "v": "yes",
+      "why": "Ignores the server closing your menu. Grim has no check for that."
+    },
+    "AC Detector": {
+      "v": "safe",
+      "why": "Only listens."
+    },
+    "Sprint": {
+      "v": "yes",
+      "why": "Only sprints when vanilla would let you (moving forward, enough food, not using items). Grim Omnisprint turns you silently so you can sprint in any direction."
+    },
+    "Snap Tap": {
+      "v": "yes",
+      "why": "Only changes which movement key wins."
+    },
+    "No Jump Delay": {
+      "v": "yes",
+      "why": "Grim predicts both a jump and no jump every tick, so jumping again immediately is accepted."
+    },
+    "MoveFix": {
+      "v": "yes",
+      "why": "Needed, not just allowed: it makes your movement match the rotation the server sees when a module uses silent rotations. Leave it on.",
+      "set": {
+        "Mode": "Silent"
+      }
+    },
+    "Fly": {
+      "v": "no",
+      "why": "Sets your velocity directly; Grim's movement simulation flags it at once and drags you back.",
+      "tip": "Never on Grim."
+    },
+    "VClip": {
+      "v": "no",
+      "why": "Teleports you through blocks; Grim flags Phase/Simulation and sets you back."
+    },
+    "Speed": {
+      "v": "depends",
+      "why": "Normal mode sets your velocity directly (instant Simulation flag). Grim Collision mode only boosts you while touching other entities, inside the push allowance Grim gives for entity collisions (0.08 per entity), so it passes.",
+      "set": {
+        "Mode": "Grim Collision",
+        "Boost Speed": 0.08
+      },
+      "tip": "Normal mode never works on Grim."
+    },
+    "Inventory Walk": {
+      "v": "depends",
+      "why": "Moving while clicking in your inventory flags MultiActionsC. The Grim option stops your movement during clicks.",
+      "set": {
+        "Grim": true
+      }
+    },
+    "Anti Powder Snow": {
+      "v": "depends",
+      "why": "Use Grim mode."
+    },
+    "Anti Hunger": {
+      "v": "depends",
+      "why": "Use Grim mode."
+    },
+    "Anti Levitation": {
+      "v": "depends",
+      "why": "Use Grim mode."
+    },
+    "NoFall": {
+      "v": "no",
+      "why": "Sends an on-ground status packet on a lethal fall; Grim's NoFall/GroundSpoof checks flag it and can rewrite the packet back to onGround=false, in which case the damage lands anyway.",
+      "set": {
+        "Only Lethal": true
+      }
+    },
+    "NoSlow": {
+      "v": "depends",
+      "why": "Grim Semi skips the slowdown only every other tick, which keeps you inside Grim's uncertainty most of the time, but NoSlow is one of Grim's own checks and it can still flag. Grim Full keeps full speed by holding back transaction replies while you use an item, and goes back to normal speed when something touches you or the blocks around you change.",
+      "tip": "Expect occasional setbacks."
+    },
+    "Spin Bot": {
+      "v": "depends",
+      "why": "Grim flags one-tick turns over 320 degrees; keep Speed under 90 and Yield To Combat on.",
+      "set": {
+        "Speed": 45,
+        "Yield To Combat": true
+      }
+    },
+    "Anti Push": {
+      "v": "yes",
+      "why": "Grim treats being pushed by entities as uncertainty, so not being pushed is accepted."
+    },
+    "Step": {
+      "v": "no",
+      "why": "The server keeps your step height at 0.6, so Grim's simulation flags anything higher.",
+      "set": {
+        "Step Height": 0.6
+      }
+    },
+    "Reverse Step": {
+      "v": "no",
+      "why": "Drops you faster than gravity; Grim's simulation sets you back."
+    },
+    "Parkour": {
+      "v": "yes",
+      "why": "Just presses jump at the edge."
+    },
+    "Elytra Jump": {
+      "v": "no",
+      "why": "Sets your velocity directly."
+    },
+    "Firework Extender": {
+      "v": "depends",
+      "why": "Holds the transaction ping (same idea as Overtick) so Grim keeps the firework in activeFireworks and fireworksBox stays open, then releases the pongs in order just before the guard. Grim caps it: PacketEntityReplication setbacks you at max-ping-firework-boost (default 1000ms ~20 ticks) if you stall, so Extra Ticks must stay under ~18.",
+      "set": {
+        "Extra Ticks": 15,
+        "Delay Pongs": true
+      }
+    }
+  }
+}
